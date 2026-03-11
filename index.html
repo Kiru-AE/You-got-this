@@ -1,0 +1,390 @@
+```html id="varsha_exam_motivation_site"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Varsha ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fbe9ec,#f7b8c4);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:flex-start;
+padding:40px 0;
+text-align:center;
+scroll-behavior:smooth;
+}
+
+.container{
+background:white;
+padding:40px;
+border-radius:18px;
+width:90%;
+max-width:650px;
+box-shadow:0 15px 35px rgba(0,0,0,0.15);
+}
+
+h1{
+font-family:'Dancing Script',cursive;
+font-size:48px;
+margin-bottom:5px;
+}
+
+h2{
+font-weight:500;
+}
+
+button{
+margin:10px;
+padding:12px 26px;
+border:none;
+border-radius:25px;
+background:#e74c78;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#d93a67;
+transform:scale(1.05);
+}
+
+.section{
+display:none;
+margin-top:20px;
+line-height:1.7;
+}
+
+.messageBox{
+margin-top:15px;
+font-weight:500;
+color:#e74c78;
+}
+
+.breathCircle{
+width:130px;
+height:130px;
+border-radius:50%;
+background:#f7b8c4;
+margin:25px auto;
+display:flex;
+align-items:center;
+justify-content:center;
+color:white;
+font-weight:bold;
+animation:none;
+}
+
+@keyframes breathe{
+0%{transform:scale(1);}
+50%{transform:scale(1.4);}
+100%{transform:scale(1);}
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{transform:translateY(110vh);}
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Varsha</h1>
+
+<p>
+Before you continue, take a slow breath.
+</p>
+
+<p>
+This page is just a small reminder —  
+that you are stronger than the fear you feel right now.
+</p>
+
+<button onclick="startJourney()">Continue</button>
+
+<!-- START QUESTION -->
+
+<div id="startQuestion" class="section">
+
+<h2>
+Right now, how are you feeling about your exams?
+</h2>
+
+<button onclick="feelingScared()">A little scared</button>
+<button onclick="feelingReady()">Trying to stay strong</button>
+
+<div id="responseText" class="messageBox"></div>
+
+<button onclick="show('effort')">Continue</button>
+
+</div>
+
+
+<!-- EFFORT SECTION -->
+
+<div id="effort" class="section">
+
+<h2>Look at how far you've come</h2>
+
+<p>
+You didn't reach this week by accident.
+You reached here because you worked,
+studied,
+and kept moving forward even on difficult days.
+</p>
+
+<p>
+Every small effort you made brought you here.
+And that effort matters.
+</p>
+
+<button onclick="show('faith')">Next</button>
+
+</div>
+
+
+<!-- FAITH SECTION -->
+
+<div id="faith" class="section">
+
+<h2>Something important to remember</h2>
+
+<p>
+If God carried you this far,
+He would not drop you now.
+</p>
+
+<p style="font-weight:500;">
+Trust His plans.
+</p>
+
+<p>
+Sometimes the path feels uncertain,
+but you are not walking it alone.
+</p>
+
+<button onclick="show('confidence')">Next</button>
+
+</div>
+
+
+<!-- CONFIDENCE -->
+
+<div id="confidence" class="section">
+
+<h2>Confidence Boost</h2>
+
+<p>Whenever doubt appears, press the button.</p>
+
+<button onclick="confidence()">Remind me</button>
+
+<div id="confidenceMsg" class="messageBox"></div>
+
+<button onclick="show('motivation')">Next</button>
+
+</div>
+
+
+<!-- MOTIVATION -->
+
+<div id="motivation" class="section">
+
+<h2>Daily Motivation</h2>
+
+<p>Every click brings a reminder.</p>
+
+<button onclick="motivate()">Give me motivation</button>
+
+<div id="motivationMsg" class="messageBox"></div>
+
+<button onclick="show('panic')">Next</button>
+
+</div>
+
+
+<!-- PANIC BUTTON -->
+
+<div id="panic" class="section">
+
+<h2>If the stress feels too heavy</h2>
+
+<p>
+Pause for a moment.
+Breathe with the circle below.
+</p>
+
+<button onclick="startBreathing()">Help me calm down</button>
+
+<div id="breathingArea" style="display:none;">
+
+<p>Inhale slowly… exhale slowly…</p>
+
+<div class="breathCircle" id="circle">Breathe</div>
+
+<p id="calmText"></p>
+
+</div>
+
+<button onclick="show('final')">Continue</button>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div id="final" class="section">
+
+<h2>Varsha</h2>
+
+<p>
+You are capable.
+You are prepared.
+And you are stronger than this moment of fear.
+</p>
+
+<p>
+Just take it one step at a time.
+One question at a time.
+One page at a time.
+</p>
+
+<p style="font-weight:600;color:#e74c78;">
+You've got this ❤️
+</p>
+
+</div>
+
+</div>
+
+
+<script>
+
+function startJourney(){
+const section=document.getElementById("startQuestion");
+section.style.display="block";
+section.scrollIntoView({behavior:"smooth"});
+}
+
+
+/* Responses */
+
+function feelingScared(){
+document.getElementById("responseText").innerHTML=
+"That's completely okay. Fear often appears when something truly matters. But remember — courage doesn't mean having no fear. It means moving forward despite it.";
+}
+
+function feelingReady(){
+document.getElementById("responseText").innerHTML=
+"That strength inside you is real. Even on uncertain days, you have the ability to face what comes next.";
+}
+
+
+/* Navigation */
+
+function show(id){
+const section=document.getElementById(id);
+section.style.display="block";
+section.scrollIntoView({behavior:"smooth"});
+}
+
+
+/* Confidence */
+
+const confidenceMessages=[
+"You have handled difficult challenges before.",
+"You are more prepared than your doubts suggest.",
+"Strength grows quietly inside you.",
+"You are capable of more than you realize.",
+"Trust your preparation.",
+"Your effort will guide you."
+];
+
+function confidence(){
+let msg=confidenceMessages[Math.floor(Math.random()*confidenceMessages.length)];
+document.getElementById("confidenceMsg").innerHTML=msg;
+}
+
+
+/* Motivation */
+
+const motivationMessages=[
+"Progress happens one step at a time.",
+"Every page you studied matters.",
+"You are closer than you think.",
+"Stay steady, stay calm.",
+"Believe in the effort you made.",
+"Your hard work will carry you forward."
+];
+
+function motivate(){
+let msg=motivationMessages[Math.floor(Math.random()*motivationMessages.length)];
+document.getElementById("motivationMsg").innerHTML=msg;
+}
+
+
+/* Breathing */
+
+function startBreathing(){
+
+document.getElementById("breathingArea").style.display="block";
+
+const circle=document.getElementById("circle");
+const text=document.getElementById("calmText");
+
+circle.style.animation="breathe 4s infinite";
+
+text.innerHTML="Slow breath in… slow breath out…";
+
+setTimeout(()=>{
+text.innerHTML="Your mind is becoming calm.";
+},4000);
+
+setTimeout(()=>{
+text.innerHTML="You’ve got this ❤️";
+},8000);
+
+}
+
+
+/* Hearts */
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
+```
